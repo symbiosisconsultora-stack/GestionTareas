@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tareas del estudio y la consultora</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mut:light-dark(#5b6170,#9aa1b0);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#fff,#161a22);--col:light-dark(#f4f5f7,#13171e);--red:light-dark(#c1121f,#ff5b66);--blue:light-dark(#0b4f8a,#6fb2ee);--amber:light-dark(#9a5b00,#f0b24a);--soft:light-dark(#e8f0f8,#16263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--blue);color:#fff;padding:20px 16px 0}
+header .in,main{max-width:1600px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 6px}
+.sub{opacity:.85;margin:0 0 16px;font-size:15px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:14px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-weight:600}
+.kpi span{font-size:14px;opacity:.85}
+.kpi.bad b{color:#ffd0d3}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{background:transparent;border:0;color:#fff;opacity:.8;padding:10px 16px;min-height:44px;border-radius:8px 8px 0 0;font-weight:600;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar input,.bar select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);font-size:16px}
+.bar input[type=search]{flex:1 1 200px}
+.chk{display:flex;gap:6px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;min-height:0}
+.btn{min-height:44px;border-radius:8px;padding:6px 16px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dng{color:var(--red)}
+main{padding:16px}
+.note{padding:12px 16px;background:var(--soft);border-radius:8px;margin-bottom:12px;font-size:15px}
+.note:empty{display:none}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.colm{background:var(--col);border-radius:10px;padding:10px;scroll-snap-align:start;min-height:200px}
+.colm.over{outline:2px dashed var(--blue)}
+.colm h2{font-size:16px;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.colm h2 span{color:var(--mut);font-weight:400}
+.cards{display:grid;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:start;width:100%;display:grid;gap:6px}
+.card:hover{border-color:var(--blue)}
+.card .t{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.chip{border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.chip.cl{background:var(--soft);border-color:transparent;color:var(--blue);font-weight:600}
+.due.late{color:var(--red);font-weight:600}
+.due.soon{color:var(--amber);font-weight:600}
+.av{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:var(--blue);margin-inline-start:auto}
+.av.none{background:transparent;border:1px dashed var(--mut);color:var(--mut)}
+.more{width:100%;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--col)}
+.grp td{background:var(--col);font-weight:600;cursor:default}
+.sec{margin-bottom:28px}
+.sec h2{font-size:22px;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.sec h2 small{font-size:15px;color:var(--mut);font-weight:400}
+.sec.late h2{color:var(--red)}
+.empty{color:var(--mut);padding:8px 0}
+dialog{border:0;border-radius:12px;padding:0;width:min(640px,96vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h2{margin:0;font-size:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+label.f input,label.f select,label.f textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:16px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .l{margin-inline-end:auto}
+.cl-list{display:grid;gap:6px;max-height:40vh;overflow:auto}
+.cl-row{display:grid;grid-template-columns:70px minmax(0,1fr) 140px;gap:8px;align-items:center}
+.cl-row select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.hint{font-size:13px;color:var(--mut);margin:0}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.stack .grp td{padding-inline-start:0}.stack .grp td::before{display:none}}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--blue)}
+.login form{background:var(--bg);border-radius:12px;padding:28px;width:min(420px,100%);display:grid;gap:12px}
+.login h1{color:var(--ink);font-size:30px}
+.login .msg{min-height:1.5em;font-size:15px;margin:0}
+.linkbtn{background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 0;min-height:44px;text-align:start}
+.user{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:14px;opacity:.9;flex-wrap:wrap}
+.user button{background:transparent;border:1px solid #fff8;color:#fff;border-radius:8px;min-height:36px;padding:4px 12px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="login" id="login" hidden>
+<form id="fLogin">
+<h1>Tareas del estudio y la consultora</h1>
+<label class="f">Mail<input id="lEmail" type="email" autocomplete="username" required></label>
+<label class="f">Clave<input id="lPass" type="password" autocomplete="current-password" required></label>
+<button class="btn pri" type="submit">Entrar</button>
+<button class="linkbtn" type="button" id="lForgot">Olvidé mi clave</button>
+<p class="msg" id="lMsg" role="status"></p>
+</form>
+</section>
+<section class="login" id="newpass" hidden>
+<form id="fNew">
+<h1>Elegí tu clave nueva</h1>
+<label class="f">Clave nueva<input id="nPass" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="btn pri" type="submit">Guardar clave</button>
+<p class="msg" id="npMsg" role="status"></p>
+</form>
+</section>
+<div id="app" hidden>
+
+<header><div class="in">
+<div class="user"><span id="who"></span><button type="button" id="bSalir">Salir</button></div>
+<h1>Tareas del estudio y la consultora</h1>
+<p class="sub">Un tablero por cliente, con responsables y vencimientos.</p>
+<div class="kpis" id="kpis"></div>
+<div class="tabs" role="tablist">
+<button role="tab" data-v="tablero" aria-selected="true">Tablero</button>
+<button role="tab" data-v="lista" aria-selected="false">Lista por cliente</button>
+<button role="tab" data-v="vencimientos" aria-selected="false">Vencimientos</button>
+</div></div></header>
+<div class="bar">
+<input type="search" id="q" placeholder="Buscar tarea o clave" aria-label="Buscar">
+<select id="fCliente" aria-label="Cliente"><option value="">Todos los clientes</option></select>
+<select id="fResp" aria-label="Responsable"><option value="">Todos los responsables</option></select>
+<select id="fArea" aria-label="Área"><option value="">Estudio y consultora</option><option value="estudio">Solo estudio</option><option value="consultora">Solo consultora</option></select>
+<label class="chk"><input type="checkbox" id="fLate"> Solo vencidas</label>
+<button class="btn" id="bClientes" type="button">Clientes</button>
+<button class="btn pri" id="bNueva" type="button">Nueva tarea</button>
+</div>
+<main>
+<div class="note" id="note">Cargando tareas…</div>
+<div id="view"></div>
+</main>
+
+<dialog id="dTask"><form id="fTask" method="dialog">
+<h2 id="dTitle">Tarea</h2>
+<label class="f">Título<input id="tTitulo" required maxlength="300"></label>
+<div class="grid2">
+<label class="f">Cliente<select id="tCliente" required></select></label>
+<label class="f">Estado<select id="tEstado"></select></label>
+<label class="f">Responsable<input id="tResp" list="lPeople" autocomplete="off"></label>
+<label class="f">Vence<input id="tVence" type="date"></label>
+<label class="f">Prioridad<select id="tPrio"><option>Alta</option><option selected>Media</option><option>Baja</option></select></label>
+<label class="f">Subtarea de (clave)<input id="tPadre" list="lKeys" autocomplete="off" placeholder="Ej. DE-13"></label>
+</div>
+<label class="f">Etiquetas, separadas por coma<input id="tEtiq" placeholder="Ej. sueldos, ARCA"></label>
+<label class="chk"><input type="checkbox" id="tPer"> Periódica: al marcarla hecha se crea la del mes siguiente</label>
+<label class="f">Notas<textarea id="tNotas"></textarea></label>
+<p class="hint" id="tInfo"></p>
+<div class="acts">
+<button class="btn dng l" type="button" id="tDel">Borrar</button>
+<button class="btn" type="button" id="tCancel">Cancelar</button>
+<button class="btn pri" type="submit" id="tSave">Guardar</button>
+</div>
+</form></dialog>
+
+<dialog id="dConf"><form method="dialog">
+<h2>¿Borrar esta tarea?</h2>
+<p id="cMsg"></p>
+<div class="acts"><button class="btn" value="no">No, dejarla</button><button class="btn pri" value="si" id="cYes">Sí, borrar</button></div>
+</form></dialog>
+
+<dialog id="dCl"><form id="fCl" method="dialog">
+<h2>Clientes</h2>
+<p class="hint">El área decide si el cliente aparece al filtrar por estudio o por consultora.</p>
+<div class="cl-list" id="clList"></div>
+<h3 style="margin:8px 0 0;font-size:17px">Agregar cliente</h3>
+<div class="grid2">
+<label class="f">Clave (letras, hasta 6)<input id="nClave" maxlength="6" pattern="[A-Za-z0-9]{1,6}"></label>
+<label class="f">Nombre<input id="nNombre" maxlength="80"></label>
+<label class="f">Área<select id="nArea"><option value="consultora">Consultora</option><option value="estudio">Estudio</option></select></label>
+</div>
+<p class="hint" id="clMsg"></p>
+<div class="acts"><button class="btn" type="button" id="clClose">Cerrar</button><button class="btn pri" type="button" id="clAdd">Agregar</button></div>
+</form></dialog>
+
+</div>
+<datalist id="lPeople"></datalist><datalist id="lKeys"></datalist>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+// ====== CONFIGURACIÓN: pegá acá los datos de tu proyecto de Supabase (Project Settings > API) ======
+const SUPABASE_URL = 'https://sctqlwfwyowuzvayejyv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_B5bMd4T0AHvXauE6jvybfA__wG3LEJb';  // clave pública, nunca la secreta
+// ===================================================================================================
+
+const ESTADOS=['Por hacer','En curso','Esperando al cliente','Últimos detalles','Hecho'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const plus=(s,days)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+days))};
+const nextMonth=s=>{const[y,m,d]=s.split('-').map(Number);const last=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(d,last)))};
+const fmt=s=>{if(!s)return'';const[y,m,d]=s.slice(0,10).split('-');return d+'/'+m+(y!==String(new Date().getFullYear())?'/'+y.slice(2):'')};
+const ini=n=>(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+let sb=null,me=null,channel=null,tasks=new Map(),clients=new Map(),view='tablero',editing=null,showDone=12;
+const st={q:'',cliente:'',resp:'',area:'',late:false};
+
+const fromRow=r=>({key:r.clave,cliente:r.cliente,titulo:r.titulo,estado:r.estado,responsable:r.responsable||'',vence:r.vence||'',prioridad:r.prioridad||'Media',padre:r.padre||'',etiquetas:r.etiquetas||[],periodica:!!r.periodica,notas:r.notas||'',jira:r.jira||'',creada:r.creada||'',actualizada:r.actualizada||'',por:r.actualizada_por||''});
+const toRow=t=>({clave:t.key,cliente:t.cliente,titulo:t.titulo,estado:t.estado,responsable:t.responsable||'',vence:t.vence||null,prioridad:t.prioridad,padre:t.padre||'',etiquetas:t.etiquetas||[],periodica:!!t.periodica,notas:t.notas||''});
+
+function dueClass(t){if(!t.vence||t.estado==='Hecho')return'';const td=today();if(t.vence<td)return'late';if(t.vence<=plus(td,7))return'soon';return''}
+function cliName(k){return clients.get(k)?.nombre||k}
+function filtered(){
+  const q=st.q.toLowerCase(),td=today();
+  return[...tasks.values()].filter(t=>{
+    if(st.cliente&&t.cliente!==st.cliente)return false;
+    if(st.resp==='__none'){if(t.responsable)return false}else if(st.resp&&t.responsable!==st.resp)return false;
+    if(st.area&&(clients.get(t.cliente)?.area||'consultora')!==st.area)return false;
+    if(st.late&&!(t.vence&&t.vence<td&&t.estado!=='Hecho'))return false;
+    if(q&&!((t.titulo||'')+' '+t.key+' '+cliName(t.cliente)+' '+(t.etiquetas||[]).join(' ')+' '+(t.notas||'')).toLowerCase().includes(q))return false;
+    return true});
+}
+function cardHTML(t){
+  const dc=dueClass(t);
+  return `<button class="card" draggable="true" data-k="${esc(t.key)}" type="button">
+<span class="meta"><span>${esc(t.key)}</span><span class="chip cl">${esc(cliName(t.cliente))}</span>${t.prioridad==='Alta'?'<span class="chip" style="color:var(--red)">Alta</span>':''}</span>
+<span class="t">${esc(t.titulo)}</span>
+<span class="meta">${t.vence?`<span class="due ${dc}">${dc==='late'?'Venció ':'Vence '}${esc(fmt(t.vence))}</span>`:''}${t.periodica?'<span class="chip">Periódica</span>':''}${t.padre?`<span class="chip">Parte de ${esc(t.padre)}</span>`:''}${(t.etiquetas||[]).map(e=>`<span class="chip">${esc(e)}</span>`).join('')}<span class="av ${t.responsable?'':'none'}" title="${esc(t.responsable||'Sin responsable')}">${esc(ini(t.responsable)||'?')}</span></span></button>`;
+}
+const byDue=(a,b)=>(a.vence||'9999').localeCompare(b.vence||'9999')||(b.actualizada||'').localeCompare(a.actualizada||'');
+function renderBoard(list){
+  return `<div class="board">${ESTADOS.map(s=>{
+    let col=list.filter(t=>t.estado===s).sort(byDue);
+    const n=col.length,cut=s==='Hecho'&&n>showDone;
+    if(s==='Hecho')col=col.sort((a,b)=>(b.actualizada||'').localeCompare(a.actualizada||'')).slice(0,showDone);
+    return `<section class="colm" data-s="${esc(s)}" aria-label="${esc(s)}"><h2>${esc(s)} <span>${n}</span></h2><div class="cards">${col.map(cardHTML).join('')||'<p class="empty">Nada por acá</p>'}</div>${cut?'<button class="btn more" type="button" id="moreDone">Ver más</button>':''}</section>`}).join('')}</div>`;
+}
+function renderList(list){
+  const open=list.filter(t=>t.estado!=='Hecho');
+  const groups=[...new Set(open.map(t=>t.cliente))].sort((a,b)=>cliName(a).localeCompare(cliName(b)));
+  if(!groups.length)return'<p class="empty">No hay tareas abiertas con estos filtros.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Clave</th><th>Tarea</th><th>Estado</th><th>Responsable</th><th>Vence</th></tr></thead><tbody>${groups.map(g=>{
+    const rows=open.filter(t=>t.cliente===g).sort(byDue);
+    return `<tr class="grp"><td colspan="5">${esc(cliName(g))} · ${rows.length}</td></tr>`+rows.map(t=>`<tr data-k="${esc(t.key)}"><td>${esc(t.key)}</td><td>${esc(t.titulo)}</td><td>${esc(t.estado)}</td><td>${esc(t.responsable||'Sin asignar')}</td><td class="due ${dueClass(t)}">${esc(fmt(t.vence))}</td></tr>`).join('')}).join('')}</tbody></table></div>`;
+}
+function renderDue(list){
+  const td=today(),w=plus(td,7),m=plus(td,30);
+  const open=list.filter(t=>t.estado!=='Hecho');
+  const secs=[['late','Vencidas',open.filter(t=>t.vence&&t.vence<td)],['','Esta semana',open.filter(t=>t.vence&&t.vence>=td&&t.vence<=w)],['','Próximos 30 días',open.filter(t=>t.vence&&t.vence>w&&t.vence<=m)]];
+  const sin=open.filter(t=>!t.vence).length;
+  return secs.map(([c,h,l])=>`<section class="sec ${c}"><h2>${h} <small>${l.length}</small></h2>${l.length?`<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${l.sort(byDue).map(cardHTML).join('')}</div>`:'<p class="empty">Ninguna.</p>'}</section>`).join('')+`<p class="hint">${sin} tareas abiertas no tienen fecha de vencimiento.</p>`;
+}
+function renderKpis(){
+  const all=[...tasks.values()].filter(t=>t.estado!=='Hecho'),td=today();
+  const late=all.filter(t=>t.vence&&t.vence<td).length,week=all.filter(t=>t.vence&&t.vence>=td&&t.vence<=plus(td,7)).length,sin=all.filter(t=>!t.responsable).length;
+  $('kpis').innerHTML=`<div class="kpi"><b>${all.length}</b><span>abiertas</span></div><div class="kpi ${late?'bad':''}"><b>${late}</b><span>vencidas</span></div><div class="kpi"><b>${week}</b><span>vencen esta semana</span></div><div class="kpi"><b>${sin}</b><span>sin responsable</span></div>`;
+}
+function fillFilters(){
+  const people=[...new Set([...tasks.values()].map(t=>t.responsable).filter(Boolean))].sort();
+  const cls=[...clients.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const keep=(sel,html)=>{const v=sel.value;sel.innerHTML=html;sel.value=v};
+  keep($('fCliente'),'<option value="">Todos los clientes</option>'+cls.map(c=>`<option value="${esc(c.key)}">${esc(c.nombre)}</option>`).join(''));
+  keep($('fResp'),'<option value="">Todos los responsables</option><option value="__none">Sin responsable</option>'+people.map(p=>`<option>${esc(p)}</option>`).join(''));
+  keep($('tCliente'),cls.map(c=>`<option value="${esc(c.key)}">${esc(c.nombre)}</option>`).join(''));
+  $('lPeople').innerHTML=people.map(p=>`<option value="${esc(p)}">`).join('');
+  $('lKeys').innerHTML=[...tasks.values()].filter(t=>t.estado!=='Hecho').map(t=>`<option value="${esc(t.key)}">${esc(t.titulo)}</option>`).join('');
+}
+function render(){
+  renderKpis();
+  const list=filtered();
+  $('view').innerHTML=view==='tablero'?renderBoard(list):view==='lista'?renderList(list):renderDue(list);
+}
+let rq=0;function soon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fillFilters();render()})}
+
+// ---------- pestañas y filtros ----------
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));render();try{history.replaceState(null,'','#'+view)}catch{}}));
+const fromHash=()=>{const h=location.hash.slice(1);if(['tablero','lista','vencimientos'].includes(h)){view=h;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===h))}};
+fromHash();addEventListener('hashchange',()=>{fromHash();render()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('fCliente').addEventListener('change',e=>{st.cliente=e.target.value;render()});
+$('fResp').addEventListener('change',e=>{st.resp=e.target.value;render()});
+$('fArea').addEventListener('change',e=>{st.area=e.target.value;render()});
+$('fLate').addEventListener('change',e=>{st.late=e.target.checked;render()});
+$('view').addEventListener('click',e=>{
+  if(e.target.id==='moreDone'){showDone+=30;render();return}
+  const el=e.target.closest('[data-k]');if(el)openTask(el.dataset.k)});
+let dragK=null;
+$('view').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragK=c.dataset.k;e.dataTransfer.setData('text/plain',dragK);e.dataTransfer.effectAllowed='move'});
+$('view').addEventListener('dragover',e=>{const c=e.target.closest('.colm');if(!c||!dragK)return;e.preventDefault();document.querySelectorAll('.colm.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
+$('view').addEventListener('dragleave',e=>{const c=e.target.closest('.colm');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+$('view').addEventListener('drop',e=>{const c=e.target.closest('.colm');if(!c||!dragK)return;e.preventDefault();c.classList.remove('over');const t=tasks.get(dragK);dragK=null;if(t&&t.estado!==c.dataset.s)saveTask({...t,estado:c.dataset.s},t)});
+$('view').addEventListener('dragend',()=>{dragK=null;document.querySelectorAll('.colm.over').forEach(x=>x.classList.remove('over'))});
+
+// ---------- editar tareas ----------
+$('tEstado').innerHTML=ESTADOS.map(s=>`<option>${esc(s)}</option>`).join('');
+function openTask(k){
+  const t=k?tasks.get(k):null;editing=t?t.key:null;
+  $('dTitle').textContent=t?t.key:'Nueva tarea';
+  $('tTitulo').value=t?.titulo||'';
+  $('tCliente').value=t?.cliente||st.cliente||$('tCliente').options[0]?.value||'';
+  $('tEstado').value=t?.estado||'Por hacer';
+  $('tResp').value=t?.responsable||'';
+  $('tVence').value=t?.vence||'';
+  $('tPrio').value=t?.prioridad||'Media';
+  $('tPadre').value=t?.padre||'';
+  $('tEtiq').value=(t?.etiquetas||[]).join(', ');
+  $('tPer').checked=!!t?.periodica;
+  $('tNotas').value=t?.notas||'';
+  $('tCliente').disabled=!!t;
+  $('tDel').hidden=!t;
+  $('tInfo').textContent=t?['Creada '+fmt(t.creada),t.por?'último cambio de '+t.por+' el '+fmt(t.actualizada):'',t.jira?'en Jira estaba como «'+t.jira+'»':''].filter(Boolean).join(' · '):'';
+  $('dTask').showModal();$('tTitulo').focus();
+}
+$('bNueva').addEventListener('click',()=>openTask(null));
+$('tCancel').addEventListener('click',()=>$('dTask').close());
+function nextKey(cl,skip=0){let max=0;for(const t of tasks.values())if(t.cliente===cl){const n=+String(t.key).split('-').pop();if(n>max)max=n}return cl+'-'+(max+1+skip)}
+$('fTask').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const old=editing?tasks.get(editing):null;
+  const cl=old?old.cliente:$('tCliente').value;if(!cl){note('Primero agregá un cliente.');return}
+  const t={...(old||{}),key:old?old.key:'',cliente:cl,titulo:$('tTitulo').value.trim(),estado:$('tEstado').value,responsable:$('tResp').value.trim(),vence:$('tVence').value,prioridad:$('tPrio').value,padre:$('tPadre').value.trim().toUpperCase(),etiquetas:$('tEtiq').value.split(',').map(s=>s.trim()).filter(Boolean),periodica:$('tPer').checked,notas:$('tNotas').value};
+  if(!t.titulo)return;
+  $('dTask').close();
+  await saveTask(t,old);
+});
+function apply(row){const t=fromRow(row);tasks.set(t.key,t);soon();return t}
+async function insertNew(t){
+  for(let i=0;i<5;i++){
+    const row={...toRow({...t,key:nextKey(t.cliente,i)}),creada:today()};
+    const {data,error}=await sb.from('tareas').insert(row).select().single();
+    if(!error)return apply(data);
+    if(error.code!=='23505')throw error;   // clave repetida: probamos la siguiente
+  }
+  throw new Error('No pude asignar una clave nueva');
+}
+async function saveTask(t,old){
+  const prev=old&&{...old};
+  if(old)tasks.set(t.key,{...t});soon();     // se ve al instante
+  try{
+    if(!old){const n=await insertNew(t);return n}
+    const {data,error}=await sb.from('tareas').update(toRow(t)).eq('clave',t.key).select().single();
+    if(error)throw error;
+    apply(data);
+    if(t.periodica&&t.estado==='Hecho'&&old.estado!=='Hecho'&&t.vence){
+      let v=nextMonth(t.vence);while(v<today())v=nextMonth(v);
+      const n=await insertNew({...t,estado:'Por hacer',vence:v});
+      note('Creé '+n.key+' para el '+fmt(n.vence)+', la próxima vez de esta tarea periódica.');
+    }
+  }catch(err){
+    if(prev){tasks.set(prev.key,prev);soon()}
+    note('No se pudo guardar: '+(err?.message||'error')+'. Probá de nuevo.');
+  }
+}
+$('tDel').addEventListener('click',()=>{const t=tasks.get(editing);if(!t)return;$('cMsg').textContent=t.key+': '+t.titulo;$('dConf').showModal()});
+$('dConf').addEventListener('close',async()=>{if($('dConf').returnValue!=='si'||!editing)return;const k=editing;$('dTask').close();
+  const {error}=await sb.from('tareas').delete().eq('clave',k);if(error)note('No se pudo borrar.');else{tasks.delete(k);soon()}});
+
+// ---------- clientes ----------
+function renderClients(){
+  const cls=[...clients.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  $('clList').innerHTML=cls.map(c=>`<div class="cl-row"><strong>${esc(c.key)}</strong><span>${esc(c.nombre)}</span><select data-ck="${esc(c.key)}" aria-label="Área de ${esc(c.nombre)}"><option value="consultora"${c.area!=='estudio'?' selected':''}>Consultora</option><option value="estudio"${c.area==='estudio'?' selected':''}>Estudio</option></select></div>`).join('')||'<p class="empty">Todavía no hay clientes.</p>';
+}
+const setClient=r=>{clients.set(r.clave,{key:r.clave,nombre:r.nombre,area:r.area});soon()};
+$('bClientes').addEventListener('click',()=>{renderClients();$('clMsg').textContent='';$('dCl').showModal()});
+$('clClose').addEventListener('click',()=>$('dCl').close());
+$('clList').addEventListener('change',async e=>{const s=e.target.closest('select[data-ck]');if(!s)return;
+  const {data,error}=await sb.from('clientes').update({area:s.value}).eq('clave',s.dataset.ck).select().single();
+  if(error)$('clMsg').textContent='No se pudo guardar el área.';else setClient(data)});
+$('clAdd').addEventListener('click',async()=>{
+  const k=$('nClave').value.trim().toUpperCase(),n=$('nNombre').value.trim();
+  if(!/^[A-Z0-9]{1,6}$/.test(k)||!n){$('clMsg').textContent='Poné una clave de hasta 6 letras o números y un nombre.';return}
+  if(clients.has(k)){$('clMsg').textContent='Ya existe un cliente con la clave '+k+'.';return}
+  const {data,error}=await sb.from('clientes').insert({clave:k,nombre:n,area:$('nArea').value}).select().single();
+  if(error){$('clMsg').textContent='No se pudo agregar.';return}
+  setClient(data);renderClients();$('nClave').value='';$('nNombre').value='';$('clMsg').textContent='Agregué '+n+'.';
+});
+
+let noteT=0;function note(s){$('note').textContent=s;clearTimeout(noteT);if(s)noteT=setTimeout(()=>{$('note').textContent=''},8000)}
+
+// ---------- datos y cambios en vivo ----------
+async function loadAll(){
+  $('note').textContent='Cargando tareas…';
+  const all=[];
+  for(let from=0;;from+=1000){
+    const {data,error}=await sb.from('tareas').select('*').order('clave').range(from,from+999);
+    if(error){$('note').textContent='No pude leer las tareas: '+error.message;return}
+    all.push(...data);if(data.length<1000)break;
+  }
+  const {data:cl,error:e2}=await sb.from('clientes').select('*');
+  if(e2){$('note').textContent='No pude leer los clientes: '+e2.message;return}
+  tasks=new Map(all.map(r=>{const t=fromRow(r);return[t.key,t]}));
+  clients=new Map();cl.forEach(r=>clients.set(r.clave,{key:r.clave,nombre:r.nombre,area:r.area}));
+  const {data:m}=await sb.from('miembros').select('email').eq('email',me.toLowerCase());
+  $('note').textContent=m&&m.length?'':'Tu mail ('+me+') todavía no está habilitado. Pedile a quien administra la app que lo agregue.';
+  fillFilters();render();
+}
+function listen(){
+  if(channel)sb.removeChannel(channel);
+  channel=sb.channel('cambios')
+    .on('postgres_changes',{event:'*',schema:'public',table:'tareas'},p=>{if(p.eventType==='DELETE'){tasks.delete(p.old.clave);soon()}else apply(p.new)})
+    .on('postgres_changes',{event:'*',schema:'public',table:'clientes'},p=>{if(p.eventType==='DELETE'){clients.delete(p.old.clave);soon()}else setClient(p.new)})
+    .subscribe();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)loadAll()});
+
+// ---------- inicio de sesión ----------
+function showLogin(msg){$('app').hidden=true;$('login').hidden=false;$('lMsg').textContent=msg||'';$('lPass').value=''}
+async function enter(session){
+  me=session.user.email;$('who').textContent=me;
+  $('login').hidden=true;$('newpass').hidden=true;$('app').hidden=false;
+  await loadAll();listen();
+}
+$('fLogin').addEventListener('submit',async e=>{
+  e.preventDefault();$('lMsg').textContent='Entrando…';
+  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  if(error)$('lMsg').textContent='No pude entrar: revisá el mail y la clave.';
+});
+$('lForgot').addEventListener('click',async()=>{
+  const email=$('lEmail').value.trim();if(!email){$('lMsg').textContent='Escribí tu mail y volvé a tocar "Olvidé mi clave".';return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  $('lMsg').textContent=error?'No pude mandar el mail: '+error.message:'Si el mail está habilitado, te llega un link para poner una clave nueva.';
+});
+$('fNew').addEventListener('submit',async e=>{
+  e.preventDefault();const p=$('nPass').value;
+  if(p.length<8){$('npMsg').textContent='Usá al menos 8 caracteres.';return}
+  const {data,error}=await sb.auth.updateUser({password:p});
+  if(error){$('npMsg').textContent='No pude cambiarla: '+error.message;return}
+  $('nPass').value='';$('newpass').hidden=true;const {data:s}=await sb.auth.getSession();if(s.session)enter(s.session);
+});
+$('bSalir').addEventListener('click',async()=>{await sb.auth.signOut();tasks.clear();clients.clear();me=null;if(channel){sb.removeChannel(channel);channel=null}showLogin('Saliste.')});
+
+if(!window.supabase||SUPABASE_URL.startsWith('PEGAR')){
+  $('login').hidden=false;$('fLogin').hidden=true;
+  $('lMsg').textContent=window.supabase?'Falta configurar la app: pegá la URL y la clave pública de Supabase al principio del script de index.html.':'No se pudo cargar la librería de Supabase. Revisá la conexión.';
+}else{
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  let started=false;
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('app').hidden=true;$('newpass').hidden=false;return}
+    if(ev==='SIGNED_OUT'){return}
+    if(session&&!started&&$('newpass').hidden){started=true;setTimeout(()=>enter(session),0)}
+  });
+  sb.auth.getSession().then(({data})=>{if(!data.session&&$('newpass').hidden)showLogin()});
+  $('bSalir').addEventListener('click',()=>{started=false});
+}
+}
+</script>
+</body>
+</html>
